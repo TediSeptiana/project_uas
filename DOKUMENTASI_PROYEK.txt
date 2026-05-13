@@ -1,0 +1,213 @@
+================================================================================
+ PANDUAN PENGGUNAAN & DOKUMENTASI SISTEM SMPN 1 PANCALANG
+================================================================================
+Update: 18 Januari 2026
+Tujuan: Panduan untuk Admin Sekolah & Informasi Teknis Sistem
+
+Bagian 1: PANDUAN
+==============================================
+
+1. APA ITU SISTEM INI?
+----------------------
+Sistem ini merupakan platform digital resmi SMPN 1 Pancalang yang dirancang untuk 
+mengintegrasikan berbagai layanan sekolah dalam satu wadah. Selain berfungsi sebagai 
+media informasi publik mengenai berita, fasilitas, dan galeri sekolah, sistem ini 
+juga memfasilitasi proses Penerimaan Peserta Didik Baru (PPDB) secara daring. Lebih 
+lanjut, platform ini memberikan kemudahan bagi orang tua maupun siswa untuk 
+pemantauan status kelulusan secara mandiri dan transparan.
+
+2. CARA MENGELOLA WEBSITE (UNTUK ADMIN)
+----------------------------------------
+Semua pengelolaan data dilakukan melalui halaman "Dashboard Admin".
+
+A. Mengelola Data Pendaftar:	
+   -Akses Dashboard Admin
+    Karena sistem belum menggunakan fitur login dan session, silakan akses Dashboard Admin secara langsung melalui URL berikut:
+    admin/index.php
+   -Setelah halaman Dashboard Admin terbuka, klik menu "Data Pendaftar" di bagian samping kiri.
+   -Di halaman ini, Anda dapat melihat daftar calon siswa yang telah melakukan pendaftaran.
+   -Tombol "Mata" (Eye):
+    Digunakan untuk melihat detail lengkap data pendaftar.
+   -Tombol "Pensil" (Edit):
+    Digunakan untuk mengubah data pendaftar apabila terdapat kesalahan, serta untuk mengubah status pendaftaran menjadi "Diterima" atau "Ditolak".
+   -Tombol "Sampah" (Hapus):
+    Digunakan untuk menghapus data pendaftar yang tidak valid atau tidak diperlukan.
+
+B. Menambah Berita/Informasi:
+   - Klik menu "Data Informasi".
+   - Klik tombol "Tambah Informasi".
+   - Masukkan Judul, Pilih Kategori, dan isi beritanya.
+   - Klik "Simpan" agar berita muncul di halaman depan website.
+
+3. CARA SISWA MENDAFTAR
+-----------------------
+1. Siswa membuka menu "Pendaftaran" di website.
+2. Mengisi formulir dari IDENTITAS, DATA ORANG TUA, hingga ASAL SEKOLAH.
+3. Klik tombol "Kirim Formulir".
+4. Data akan otomatis masuk ke laporan Admin untuk diproses.
+
+4. CARA MENGECEK STATUS KELULUSAN
+---------------------------------
+1. Dari halaman Beranda, cari bagian "Cek Status Pendaftaran".
+2. Masukkan Nama Lengkap dan Nomor NISN siswa.
+3. Klik "Cek Status Sekarang".
+4. Sistem akan menampilkan apakah siswa tersebut Diterima, Ditolak, atau Masih Menunggu.
+
+
+Bagian 2: DOKUMENTASI
+==================================================
+
+1. SPESIFIKASI SISTEM
+---------------------
+- Platform: PHP Native (Tanpa Framework).
+- Database: MySQL (Nama DB: ppdb_smpn1pancalang).
+- Frontend: Vanilla CSS (styling) & JavaScript (Logika AJAX).
+- Komponen: FontAwesome 6, Google Fonts (Inter & Outfit).
+
+2. STRUKTUR DATABASE (Teknis)
+-----------------------------
+Sistem menggunakan database relasional dengan skema berikut:
+
+A. Tabel 'pendaftaran' (Data Calon Siswa)
+   - Kolom Utama: id, nama_lengkap, nisn, nik, tempat_lahir, tanggal_lahir, 
+     jenis_kelamin, agama, alamat_jalan, rt_rw, kelurahan, kecamatan, kabupaten, 
+     provinsi, kode_pos.
+   - Data Pendukung: tempat_tinggal, transportasi, kebutuhan_khusus.
+   - Data Orang Tua: nama_ayah, nik_ayah, pekerjaan_ayah, nama_ibu, nik_ibu, 
+     pekerjaan_ibu, no_hp_ortu.
+   - Data Akademik: nama_sekolah_asal, npsn_asal, nilai_smt_1 sampai nilai_smt_5.
+   - Status: status_pendaftaran (Menunggu/Diterima/Ditolak/Cadangan).
+
+B. Tabel 'informasi' (Berita & Pengumuman)
+   - Kolom: id, judul, kategori, isi, gambar, status (Publikasi/Draft), 
+     tanggal_posting.
+
+C. Tabel 'pesan_kontak' (Pesan Masuk)
+   - Kolom: id, nama, email, subjek, pesan, tanggal_kirim.
+
+3. STRUKTUR FOLDER UTAMA
+------------------------
+- /admin       : Seluruh file pengelola backend.
+- /halaman     : Seluruh file tampilan depan untuk publik.
+- /assets      : File gambar, desain (CSS), dan script (JS).
+- koneksi.php  : Jembatan utama antara website dan database.
+
+4. FITUR TEKNIS UNGGULAN
+------------------------
+- AJAX Status Check: Pengecekan status tanpa reload halaman menggunakan 
+  fetch API pada 'halaman/cek_status.php'.
+- Security: Menggunakan sanitasi input 'mysqli_real_escape_string' dan 
+  'htmlspecialchars' untuk mencegah Hacking (SQL Injection & XSS).
+
+5. CARA PEMASANGAN (INSTALL)
+----------------------------
+1. Pindahkan folder proyek ke dalam 'htdocs'.
+2. Aktifkan Apache & MySQL di XAMPP.
+3. Import file 'database.sql' melalui phpMyAdmin.
+4. Sesuaikan konfigurasi database di file 'koneksi.php'.
+
+
+Bagian 3: RENCANA PENGEMBANGAN
+===============================================
+Untuk meningkatkan profesionalitas dan fungsionalitas sistem di masa depan, 
+berikut adalah beberapa rencana pengembangan:
+
+1. Sistem Upload Berkas Digital
+   - Menambahkan fitur upload Scan Rapor, Kartu Keluarga, dan Akta Kelahiran 
+     langsung pada formulir pendaftaran agar data lebih valid.
+
+2. Fitur Export Data ke Excel/PDF
+   - Menyediakan tombol "Download Laporan" bagi Admin untuk menarik data 
+     pendaftar dalam format file Excel (.xls) atau PDF guna keperluan arsip fisik.
+
+3. Sistem Login Multi-Admin
+   - Menambahkan fitur keamanan login bagi Admin agar pengolahan data hanya 
+     bisa diakses oleh petugas yang berwenang menggunakan username dan password.
+
+4. Notifikasi WhatsApp/Email Otomatis
+   - Mengirimkan pesan konfirmasi pendaftaran secara otomatis ke nomor orang 
+     tua/siswa setelah mereka selesai mengisi formulir.
+
+================================================================================
+
+Bagian 4: ANALISIS DAN DESKRIPSI FUNGSIONAL HALAMAN
+================================================================================
+
+Berikut adalah penjelasan komprehensif mengenai fungsi dan peran setiap halaman 
+dalam ekosistem digital SMPN 1 Pancalang, disusun menggunakan terminologi akademik 
+dan teknis yang standar.
+
+A. ANTARMUKA PENGGUNA PUBLIK (PUBLIC INTERFACE)
+
+1. Halaman Beranda (index.php / halaman/index.php)
+   Deskripsi: Berfungsi sebagai portal utama bagi publik yang mengintegrasi seluruh 
+   modul informasi strategis. Halaman ini dirancang untuk memberikan tinjauan 
+   holistik mengenai institusi, mencakup ringkasan visi-misi, profil singkat, 
+   dan pengumuman terbaru. Implementasi antarmuka ini memprioritaskan "User 
+   Experience" (UX) untuk memudahkan navigasi ke layanan inti sekolah.
+
+2. Formulir Pendaftaran Peserta Didik Baru (halaman/daftar.php & edit_data.php)
+   Deskripsi: Merupakan modul utama dalam proses akuisisi dan pemeliharaan data 
+   calon siswa secara digital. Modul ini menyediakan antarmuka input yang 
+   terstruktur untuk pendaftaran baru serta fitur "Self-Editing" yang 
+   memungkinkan siswa melakukan revisi terhadap data pribadi mereka sebelum batas 
+   waktu yang ditentukan. Proses ini didukung oleh mekanisme autentikasi 
+   sederhana berbasis NISN untuk menjaga privasi data.
+
+3. Sistem Pengecekan Status Registrasi (halaman/cek_status.php)
+   Deskripsi: Halaman ini mengimplementasikan teknologi komunikasi asinkron 
+   (AJAX) untuk memberikan informasi real-time mengenai status penerimaan calon 
+   siswa. Penggunaan NISN dan Nama Lengkap sebagai parameter pencarian memastikan 
+   bahwa akses terhadap data bersifat privat dan akurat, meningkatkan 
+   transparansi proses seleksi dari sisi sekolah kepada masyarakat.
+
+4. Pusat Informasi dan Berita (halaman/informasi.php & detail_informasi.php)
+   Deskripsi: Berfungsi sebagai media diseminasi informasi dinamis sekolah. 
+   Modul ini mencakup daftar berita, kebijakan terbaru, dan agenda akademik. 
+   Halaman detail dirancang dengan tata letak artikel akademik yang bersih 
+   (clean layout) untuk mengoptimalkan tingkat keterbacaan (readability) bagi 
+   pengunjung.
+
+5. Portal Profil Institusi (halaman/fasilitas.php, galeri.php, ekstrakurikuler.php)
+   Deskripsi: Representasi visual dan informasi mengenai identitas serta keunggulan 
+   kompetitif institusi. Modul ini mendokumentasikan infrastruktur fisik, 
+   lingkungan belajar, serta program pengembangan diri siswa (ekstrakurikuler) 
+   dalam format multimedia. Tujuannya adalah untuk memberikan gambaran komprehensif 
+   mengenai ekosistem pendidikan yang ditawarkan sekolah.
+
+6. Halaman Kontak dan Layanan Bantuan (halaman/kontak.php)
+   Deskripsi: Menjadi jembatan komunikasi dua arah antara institusi dan publik. 
+   Halaman ini menyediakan sarana bagi masyarakat untuk mengajukan pertanyaan 
+   maupun keluhan, yang secara otomatis akan terintegrasi dalam sistem pelaporan 
+   administrasi sekolah.
+
+
+B. SISTEM MANAJEMEN ADMINISTRASI (ADMIN INTERFACE)
+
+1. Dashboard Utama Admin (admin/index.php)
+   Deskripsi: Pusat kendali administratif yang menyajikan visualisasi data dan 
+   statistik secara agregat. Halaman ini memberikan ringkasan mengenai jumlah 
+   pendaftar, status penerimaan saat ini, serta aktivitas terbaru dalam sistem, 
+   memudahkan pengambil keputusan (Kepala Sekolah/Panitia PPDB) untuk memantau 
+   progres secara cepat.
+
+2. Modul Manajemen Data Pendaftar (admin/data_pendaftar.php)
+   Deskripsi: Antarmuka yang didedikasikan untuk pengelolaan siklus hidup data 
+   calon siswa. Halaman ini memfasilitasi operasi administratif dasar seperti 
+   inspeksi detail, verifikasi dokumen, pembaruan status (Diterima/Ditolak), 
+   hingga penghapusan record data yang tidak valid.
+
+3. Editor Informasi Strategis (admin/data_informasi.php & tambah_informasi.php)
+   Deskripsi: Content Management System (CMS) internal yang memberdayakan admin 
+   untuk memproduksi dan mempublikasikan konten secara mandiri. Modul ini 
+   mencakup editor teks yang mendukung pengelolaan kategori informasi dan 
+   unggah media visual untuk keperluan publikasi eksternal.
+
+4. Modul Mutasi Data (admin/tambah_siswa.php & edit_siswa.php)
+   Deskripsi: Instrumen teknis untuk pemeliharaan integritas basis data. Halaman 
+   ini memungkinkan admin untuk melakukan entri data manual maupun koreksi 
+   terhadap kesalahan input dari pihak siswa, memastikan record data tetap akurat 
+   sesuai dengan dokumen fisik yang divalidasi.
+
+================================================================================
+
